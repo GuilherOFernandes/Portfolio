@@ -13,7 +13,6 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.85rem;
 }
 .step {
   position: relative;
@@ -21,6 +20,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--axis-width) minmax(0, 1fr);
   align-items: center;
+}
+.step + .step {
+  margin-block-start: 0.85rem;
 }
 .step::before,
 .step::after {
@@ -61,37 +63,62 @@
   color: var(--accent);
   transition:
     background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.25s ease;
 }
 svg {
   width: 1.35rem;
   height: 1.35rem;
 }
 .step-content {
+  position: relative;
   grid-area: 1 / 1;
   padding: clamp(1rem, 2.2vw, 2rem);
   background: #101010;
   border: 1px solid #34302b;
   border-inline-end-color: var(--wire);
   border-radius: 0.45rem;
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease;
+  transition: background 0.25s ease;
 }
 .step:nth-child(even) .step-content {
   grid-column: 3;
   border-inline-end-color: #34302b;
   border-inline-start-color: var(--wire);
 }
-.step:is(:focus-within, :has(.step-content:hover, .node:hover, :target)) .step-content {
+.step[aria-current='step'] .step-content {
   border-color: var(--wire);
   background: #17130f;
 }
-.step:is(:focus-within, :has(.step-content:hover, .node:hover, :target)) .node {
+.step[aria-current='step'] .node {
   border-color: var(--accent);
   background: #271c13;
   box-shadow: 0 0 1.1rem #ffc37a26;
+}
+.advance,
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 2.75rem;
+  margin-top: 0.45rem;
+  font: 0.95rem/1.4 var(--mono);
+}
+.advance {
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.advance::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0.45rem;
+}
+.step-content:has(.advance:hover) {
+  background: #201810;
+}
+.done {
+  color: #cfcac4;
 }
 h3 {
   margin: 0 0 0.5rem;
@@ -112,21 +139,43 @@ p {
   align-items: baseline;
   gap: 0.4rem 1rem;
   flex-wrap: wrap;
-  margin-top: 1.4rem;
+  margin-block-start: 1.4rem;
   color: #cfcac4;
   font: 0.95rem/1.4 var(--mono);
 }
-.feedback a {
+.feedback button {
   display: inline-flex;
   gap: 0.5em;
   align-items: center;
   min-height: 2.75rem;
+  padding: 0;
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .step:not(:first-child) .step-content,
+  .feedback {
+    animation: reveal-step 0.32s ease-out both;
+  }
+  .step:not(:first-child)::before {
+    transform-origin: top;
+    animation: extend-line 0.3s ease-out both;
+  }
+}
+@keyframes reveal-step {
+  from {
+    opacity: 0.8;
+    transform: translateY(0.55rem);
+  }
+}
+@keyframes extend-line {
+  from {
+    transform: scaleY(0);
+  }
+}
 @media (min-width: 701px) {
-  :host::before {
+  :host(:has(.feedback))::before {
     content: '';
     position: absolute;
     left: calc(50% - 0.4rem);
@@ -137,7 +186,7 @@ p {
     border: solid var(--wire);
     border-width: 0 0 1px 1px;
   }
-  :host::after {
+  :host(:has(.feedback))::after {
     content: '';
     position: absolute;
     inset: clamp(1.75rem, 3.8vw, 3rem) 0 1.4rem 50%;
@@ -146,6 +195,14 @@ p {
     border-radius: 0 0.8rem 0.8rem 0;
     pointer-events: none;
   }
+  :host::before,
+  :host::after {
+    transition: opacity 0.25s ease-out;
+  }
+  :host(.restarting)::before,
+  :host(.restarting)::after {
+    opacity: 0;
+  }
   .steps {
     z-index: 1;
     margin-inline-end: 1.4rem;
@@ -153,9 +210,8 @@ p {
   .feedback {
     position: relative;
     z-index: 1;
-    justify-self: end;
     width: fit-content;
-    margin-inline-end: 1.4rem;
+    margin-inline: auto 1.4rem;
     padding-inline: 0.65rem;
     background: #060606;
   }

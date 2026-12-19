@@ -1,28 +1,45 @@
-<div class="drawing reveal" aria-hidden="true">
-  <svg viewBox="-160 -160 320 320" fill="none" stroke="currentColor" stroke-width=".8">
-    @for (line of lines(); track line.i) {
-      <rect
-        [attr.x]="-112 + line.i"
-        [attr.y]="-86 + line.i"
-        [attr.width]="224 - line.i * 2"
-        [attr.height]="172 - line.i * 2"
-        [attr.rx]="line.radius"
-        [style.transform]="line.transform"
-      />
-    }
-  </svg>
-</div>
-<div>
-  <p>
-    Trabalhei no desenvolvimento e na manutenção de aplicações web em laboratórios de software e no
-    setor financeiro. Como freelancer, atendi clientes internacionais.
-  </p>
-  <ul (pointerleave)="active.set(0)">
-    @for (place of places; track place) {
-      <li class="reveal" (pointerenter)="active.set($index)" (pointerdown)="active.set($index)">
-        <span aria-hidden="true">0{{ $index + 1 }}</span
-        >{{ place }}
-      </li>
-    }
-  </ul>
-</div>
+<ul class="timeline" role="list">
+  @for (experience of timeline; track experience.id) {
+    <li class="entry">
+      <div class="summary reveal">
+        <p class="period">
+          <time [attr.datetime]="experience.period.start.iso">{{
+            experience.period.start.label
+          }}</time>
+          @if (experience.period.end; as end) {
+            a <time [attr.datetime]="end.iso">{{ end.label }}</time>
+          } @else {
+            até o momento
+          }
+        </p>
+        <h3>{{ experience.organization ?? experience.role }}</h3>
+        @if (experience.organization) {
+          <p class="role">{{ experience.role }}</p>
+        }
+        <p class="engagement">
+          {{ experience.engagement }}
+          @if (experience.modality; as modality) {
+            · {{ modality }}
+          }
+        </p>
+      </div>
+
+      <div class="details reveal">
+        <p class="project-label">Projeto</p>
+        <h4>{{ experience.project.name }}</h4>
+        @if (experience.project.period; as period) {
+          <p class="project-period">
+            <time [attr.datetime]="period.start.iso">{{ period.start.label }}</time>
+            @if (period.end; as end) {
+              a <time [attr.datetime]="end.iso">{{ end.label }}</time>
+            }
+          </p>
+        }
+
+        @for (paragraph of experience.paragraphs; track $index) {
+          <p class="contribution">{{ paragraph }}</p>
+        }
+      </div>
+    </li>
+  }
+</ul>

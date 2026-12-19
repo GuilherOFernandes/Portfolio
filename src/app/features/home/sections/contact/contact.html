@@ -1,0 +1,83 @@
+<div class="contact-panel">
+  <div class="contact-info">
+    <h3>Vamos trabalhar juntos?</h3>
+    <p>Estou disponível projetos freelance, colaborações e oportunidades</p>
+
+    <address>
+      <a [href]="'mailto:' + details.email">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m4 7 8 6 8-6" />
+        </svg>
+        <span>{{ details.email }}</span>
+      </a>
+      <a [href]="details.phone.href">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-1.5 2a14 14 0 0 1-7.5-7.5L9 8Z"
+          />
+        </svg>
+        <span>{{ details.phone.label }}</span>
+      </a>
+    </address>
+
+    <ul class="socials" role="list" aria-label="Redes profissionais">
+      <li>
+        <a [href]="details.linkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="linkedin">
+            <path
+              d="M6.5 8.5A2.25 2.25 0 1 0 6.5 4a2.25 2.25 0 0 0 0 4.5ZM4.5 10h4v10h-4zm6 0h3.8v1.4a4 4 0 0 1 3.4-1.7c3 0 3.8 2 3.8 4.6V20h-4v-5.1c0-1.3-.4-2-1.5-2-1.2 0-1.5.9-1.5 2V20h-4z"
+            />
+          </svg>
+        </a>
+      </li>
+      <li>
+        <a [href]="details.github" aria-label="GitHub">
+          <img ngSrc="tech/github.svg" width="20" height="20" alt="" />
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="openDraft()" aria-label="Escrever mensagem">
+    @let emailInvalid = submitted() && form.controls.email.invalid;
+    @let messageInvalid = submitted() && form.controls.message.invalid;
+
+    <div class="field">
+      <label for="contact-email">Seu e-mail</label>
+      <input
+        #emailField
+        id="contact-email"
+        type="email"
+        autocomplete="email"
+        formControlName="email"
+        required
+        [attr.aria-invalid]="emailInvalid || null"
+        [attr.aria-describedby]="emailInvalid ? 'contact-email-error' : null"
+      />
+      @if (emailInvalid) {
+        <p class="field-error" id="contact-email-error">Informe um e-mail válido.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="contact-message">Sua mensagem</label>
+      <textarea
+        #messageField
+        id="contact-message"
+        rows="4"
+        formControlName="message"
+        required
+        [attr.aria-invalid]="messageInvalid || null"
+        [attr.aria-describedby]="messageInvalid ? 'contact-message-error' : null"
+      ></textarea>
+      @if (messageInvalid) {
+        <p class="field-error" id="contact-message-error">Escreva uma mensagem.</p>
+      }
+    </div>
+
+    <button class="compose" type="submit">
+      Abrir rascunho de e-mail <span aria-hidden="true">↗</span>
+    </button>
+  </form>
+</div>

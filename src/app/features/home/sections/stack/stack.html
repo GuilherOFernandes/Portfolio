@@ -1,19 +1,17 @@
-<div role="group" aria-label="Filtrar tecnologias">
+<div class="filters" role="group" aria-label="Filtrar tecnologias">
   @for (category of categories; track category) {
-    <button
-      type="button"
-      [attr.aria-pressed]="filter() === category"
-      (click)="filter.set(category)"
-    >
+    <button type="button" [attr.aria-pressed]="filter() === category" (click)="select(category)">
       {{ category }}
     </button>
   }
 </div>
 <span role="status" class="sr-only">{{ visible().length }} tecnologias</span>
-<ul class="reveal">
-  @for (tool of visible(); track tool.label) {
-    <li>
-      <img [ngSrc]="'tech/' + tool.icon + '.svg'" width="44" height="44" alt="" />{{ tool.label }}
-    </li>
-  }
-</ul>
+<div #results class="reveal">
+  <ul #grid>
+    @for (tool of visible(); track tool.label) {
+      <li>
+        <img [ngSrc]="'tech/' + tool.icon + '.svg'" width="44" height="44" alt="" />{{ tool.label }}
+      </li>
+    }
+  </ul>
+</div>

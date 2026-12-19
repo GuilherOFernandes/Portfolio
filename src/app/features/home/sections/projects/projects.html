@@ -1,57 +1,81 @@
-@for (project of projects; track project.title) {
+@for (project of projects; track project.id) {
   <article class="reveal">
-    <button
-      class="cover"
-      type="button"
-      aria-haspopup="dialog"
-      [attr.aria-label]="'Ampliar ' + project.title"
-      (click)="index.set($index); gallery.showModal()"
-    >
-      <img
-        [ngSrc]="project.screenshot ?? project.cover"
-        fill
-        sizes="(max-width: 760px) 93vw, 45vw"
-        alt=""
-      />
-      <span aria-hidden="true">↗</span>
-    </button>
-    <small
-      >{{ project.category }} ·
-      {{ project.screenshot ? 'Captura da aplicação' : 'Ilustração' }}</small
-    >
+    @if (project.cover; as cover) {
+      <button
+        type="button"
+        class="cover"
+        [class.light-background]="cover.lightBackground"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'Ampliar imagem de ' + project.title"
+        (click)="openCover(project, gallery)"
+      >
+        <img
+          [ngSrc]="cover.src"
+          [class.logo]="cover.kind === 'logo'"
+          [class.screenshot]="cover.kind === 'screenshot'"
+          fill
+          sizes="(max-width: 760px) 93vw, 45vw"
+          alt=""
+        />
+        <span class="expand-icon" aria-hidden="true">↗</span>
+      </button>
+    } @else {
+      <div class="cover placeholder" aria-hidden="true">
+        {{ project.placeholder ?? project.title }}
+      </div>
+    }
+    <small>
+      {{ project.category }}
+      @if (project.cover?.caption; as caption) {
+        <span class="cover-caption">· {{ caption }}</span>
+      }
+    </small>
     <h3>{{ project.title }}</h3>
     <p>{{ project.description }}</p>
+    <ul class="technology-badges" role="list" aria-label="Tecnologias utilizadas">
+      @for (technology of project.technologies; track technology) {
+        <li>{{ technology }}</li>
+      }
+    </ul>
+    @if (project.url; as url) {
+      <a class="project-link" [href]="url" [attr.aria-label]="'Visitar site de ' + project.title">
+        Visitar site <span aria-hidden="true">↗</span>
+      </a>
+    }
   </article>
 }
+
 <dialog
   #gallery
-  aria-label="Galeria de projetos"
+  aria-label="Imagens dos projetos"
+  (close)="selected.set(null)"
   (keydown.arrowleft)="step(-1)"
   (keydown.arrowright)="step(1)"
 >
   <div class="bar">
-    <span>{{ index() + 1 }} / {{ projects.length }}</span
-    ><button autofocus type="button" (click)="gallery.close()">Fechar ×</button>
+    <button autofocus type="button" (click)="gallery.close()">Fechar ×</button>
   </div>
-  @if (gallery.open) {
-    <div aria-live="polite">
-      <div class="large">
-        <img
-          [ngSrc]="selected().screenshot ?? selected().cover"
-          fill
-          sizes="90vw"
-          [alt]="
-            (selected().screenshot ? 'Captura da aplicação ' : 'Ilustração para ') +
-            selected().title
-          "
-        />
+  @if (selected(); as project) {
+    @if (project.cover; as cover) {
+      <div aria-live="polite">
+        <div class="large" [class.light-background]="cover.lightBackground">
+          <img
+            [ngSrc]="cover.src"
+            [class.logo]="cover.kind === 'logo'"
+            fill
+            sizes="90vw"
+            [alt]="cover.alt"
+          />
+        </div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
       </div>
-      <h3>{{ selected().title }}</h3>
-      <p>{{ selected().description }}</p>
+    }
+  }
+  @if (galleryProjects.length > 1) {
+    <div class="bar gallery-controls">
+      <button type="button" (click)="step(-1)">← Anterior</button>
+      <button type="button" (click)="step(1)">Próximo →</button>
     </div>
   }
-  <div class="bar">
-    <button type="button" (click)="step(-1)">← Anterior</button
-    ><button type="button" (click)="step(1)">Próximo →</button>
-  </div>
 </dialog>

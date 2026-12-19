@@ -1,59 +1,35 @@
-# Portfolio
+# Portfólio de Guilherme Oliveira Fernandes
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Portfólio de página única em Angular, com pré-renderização da rota principal e hidratação das interações no navegador.
 
-## Development server
-
-To start a local development server, run:
+## Desenvolvimento
 
 ```bash
-ng serve
+npm ci
+npm start
+npm test -- --watch=false
+npm run build
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+O servidor de desenvolvimento usa a porta padrão 4200. A build gera o HTML estático em `dist/Portfolio/browser/index.html`.
 
-## Code scaffolding
+Para conferir a resposta pré-renderizada pelo Express, autorize o host local antes de iniciar o servidor de produção. No PowerShell, após a build:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```powershell
+$env:NG_ALLOWED_HOSTS = 'localhost,127.0.0.1'
+npm run serve:ssr:Portfolio
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abra `http://localhost:4000/`. Ao hospedar o servidor Node, configure os domínios da hospedagem na lista de hosts autorizados. O fallback do Angular para um host sem autorização pode devolver somente o HTML base do cliente. Veja a [documentação do Angular sobre hosts autorizados](https://v21.angular.dev/api/ssr/node/AngularNodeAppEngine).
 
-```bash
-ng generate --help
-```
+## Organização
 
-## Building
+- `src/app/features/home/` compõe a página. As seções ficam em `sections/` com os testes ao lado dos componentes.
+- `src/app/layout/` contém o cabeçalho e o rodapé.
+- `src/app/content/` reúne os dados e textos usados pelas seções.
+- `src/app/shared/` contém utilitários com mais de um consumidor.
+- `src/styles/` contém estilos globais complementares. As imagens e o currículo ficam em `public/`.
 
-To build the project run:
+Gere componentes com `npm run ng -- generate component <caminho>`. A configuração do workspace gera quatro arquivos com o mesmo nome base (`.ts`, `.html`, `.scss` e `.spec.ts`) e configura `OnPush`.
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+O Angular CLI executa os testes com Vitest e jsdom. Os testes da aplicação cobrem as rotas. Os testes dos componentes cobrem renderização e interações locais. Para mudanças de layout ou animação, verifique também o resultado no navegador.

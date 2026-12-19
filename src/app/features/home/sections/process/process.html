@@ -1,6 +1,6 @@
 <ol class="steps" role="list">
-  @for (step of steps; track step.id) {
-    <li class="step">
+  @for (step of visibleSteps(); track step.id) {
+    <li #row class="step" [attr.aria-current]="$index === activeIndex() ? 'step' : null">
       <span class="node" aria-hidden="true">
         <svg
           viewBox="0 0 24 24"
@@ -28,17 +28,40 @@
         </svg>
       </span>
       <div class="step-content">
-        @if ($first) {
-          <h3 id="processo-analise" tabindex="-1">{{ step.title }}</h3>
+        @if ($index === lastIndex) {
+          <h3 #focusTarget tabindex="-1">{{ step.title }}</h3>
         } @else {
           <h3>{{ step.title }}</h3>
         }
-        <p>{{ step.description }}</p>
+        <p [id]="'processo-' + step.id">{{ step.description }}</p>
+        @if ($index < activeIndex()) {
+          <span class="done">Concluída <span aria-hidden="true">✓</span></span>
+        } @else if (!atLastStep()) {
+          <button
+            #focusTarget
+            type="button"
+            class="advance"
+            [attr.aria-label]="'Avançar a partir de ' + step.title"
+            [attr.aria-describedby]="'processo-' + step.id"
+            (click)="advance($index)"
+          >
+            Avançar <span aria-hidden="true">↓</span>
+          </button>
+        }
       </div>
     </li>
   }
 </ol>
-<div class="feedback">
-  <span>O retorno orienta a próxima análise.</span>
-  <a href="#processo-analise">Voltar à análise <span aria-hidden="true">↗</span></a>
-</div>
+@if (atLastStep()) {
+  <div #row class="feedback">
+    <span id="processo-retorno">O retorno orienta a próxima análise.</span>
+    <button
+      type="button"
+      aria-describedby="processo-retorno"
+      [attr.aria-disabled]="restarting() || null"
+      (click)="restart()"
+    >
+      Voltar à análise <span aria-hidden="true">↗</span>
+    </button>
+  </div>
+}

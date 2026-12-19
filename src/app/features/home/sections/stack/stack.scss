@@ -1,4 +1,4 @@
-div {
+.filters {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -11,7 +11,20 @@ button {
   font: 1rem var(--mono);
   transition:
     background 0.2s,
-    color 0.2s;
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.18s ease-out;
+}
+button:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+button:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  button:active {
+    transform: none;
+  }
 }
 button[aria-pressed='true'] {
   background: var(--accent);

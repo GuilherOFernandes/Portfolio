@@ -1,23 +1,73 @@
 export interface Project {
+  id: string;
   title: string;
   category: string;
   description: string;
-  cover: string;
-  screenshot?: string;
+  technologies: readonly string[];
+  cover?: {
+    src: string;
+    alt: string;
+    kind: 'illustration' | 'logo' | 'screenshot';
+    lightBackground?: boolean;
+    caption?: string;
+  };
+  placeholder?: string;
+  url?: string;
 }
+
 export const projects: readonly Project[] = [
   {
+    id: 'rita-lopes',
     title: 'Rita Lopes Transfer & Tour',
     category: 'Comercial',
     description:
-      'Aplicação web que desenvolvi para uma empresa portuguesa de turismo e transporte privado.',
-    cover: 'art/rita.jpg',
+      'Plataforma para cotar serviços, solicitar reservas e administrar operações de turismo e transporte privado em Portugal.',
+    technologies: ['Angular', 'Java 21', 'Spring Boot', 'PostgreSQL'],
+    cover: {
+      src: 'art/rita-lopes-logo.webp',
+      alt: 'Logotipo Rita Lopes Transfer & Tour',
+      kind: 'logo',
+    },
+    url: 'https://ritalopestransfertour.pt',
   },
   {
-    title: 'Registro de Imóveis com Blockchain',
-    category: 'Acadêmico',
+    id: 'gestao-investimentos',
+    title: 'Sistema de Gestão de Investimentos',
+    category: 'Corporativo',
     description:
-      'Projeto de Sistemas Distribuídos sobre o uso de blockchain no registro de imóveis.',
-    cover: 'art/registro.jpg',
+      'Sistema corporativo do setor financeiro voltado à gestão de investimentos e carteiras de ativos.',
+    technologies: ['Java 17', 'JSF', 'RichFaces', 'Oracle'],
+    cover: {
+      src: 'art/gestao-investimentos.jpg',
+      alt: 'Ilustração de um distrito financeiro com trilhas de dados e registros contábeis',
+      kind: 'illustration',
+      caption: 'Ilustração',
+    },
+  },
+  {
+    id: 'ccli',
+    title: 'CCLI — Portal do Aluno',
+    category: 'Institucional',
+    description: 'Portal para alunos acessarem e gerenciarem serviços acadêmicos.',
+    technologies: ['Angular', 'Angular Material', 'Java', 'Spring Boot', 'PostgreSQL'],
+    cover: {
+      src: 'art/ccli-logo.png',
+      alt: 'Logotipo CCLI Consultoria Linguística',
+      kind: 'logo',
+      lightBackground: true,
+    },
+  },
+  {
+    id: 'intranet-2',
+    title: 'Intranet 2 — IFCE',
+    category: 'Institucional',
+    description:
+      'Evolução do ERP do IFCE Campus Maracanaú para integrar serviços acadêmicos e permitir a expansão a outros campi.',
+    technologies: ['Angular'],
+    cover: {
+      src: 'art/intranet2.png',
+      alt: 'Tela de login da Intranet 2 do IFCE Campus Maracanaú',
+      kind: 'screenshot',
+    },
   },
 ];

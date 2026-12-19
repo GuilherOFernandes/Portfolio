@@ -38,13 +38,6 @@ body:has(dialog[open]) {
   dialog[open] {
     animation: arrive 0.25s ease-out;
   }
-  app-social-links a span {
-    display: inline-block;
-    transition: transform 0.25s;
-  }
-  app-social-links a:hover span {
-    transform: translate(3px, -3px);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,

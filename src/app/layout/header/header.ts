@@ -23,7 +23,6 @@ export class Header {
     ['projetos', 'Projetos'],
     ['experiencias', 'Experiências'],
     ['tecnologias', 'Tecnologias'],
-    ['formacao', 'Formação'],
     ['contato', 'Contato'],
   ] as const;
   protected readonly opened = signal(false);
@@ -36,16 +35,16 @@ export class Header {
       this.opened.set(false);
   }
   protected updateActive() {
+    const viewport = this.document.defaultView;
+    if (!viewport) return;
+
     const root = this.document.documentElement;
-    const end = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+    const end = viewport.scrollY + viewport.innerHeight >= root.scrollHeight - 2;
     let id: string = 'inicio';
     for (const [key] of this.links) {
       const target = this.document.getElementById(key);
-      if (target && target.getBoundingClientRect().top <= window.innerHeight * 0.32) id = key;
+      if (target && target.getBoundingClientRect().top <= viewport.innerHeight * 0.32) id = key;
     }
-    const requested = window.location.hash.slice(1);
-    const course = this.document.getElementById('formacao');
-    const atCourse = requested === 'formacao' && course && course.getBoundingClientRect().top >= 0;
-    this.active.set(end ? (atCourse ? 'formacao' : 'contato') : id);
+    this.active.set(end ? 'contato' : id);
   }
 }

@@ -1,10 +1,8 @@
 :host {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 3vw;
-}
-article + article {
-  margin-top: 5vw;
 }
 .cover,
 .large {
@@ -20,7 +18,33 @@ img {
   object-fit: cover;
   transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-.cover span {
+.logo {
+  object-fit: contain;
+  padding: 12%;
+}
+.screenshot {
+  object-fit: contain;
+}
+.light-background {
+  background: #f5f5f5;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-position: center;
+  background-size: 2.5rem 2.5rem;
+  color: #d6cec4;
+  font-size: clamp(2rem, 4vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-align: center;
+}
+.expand-icon {
   position: absolute;
   bottom: 1rem;
   right: 1rem;
@@ -36,10 +60,10 @@ img {
     background 0.25s,
     color 0.25s;
 }
-.cover:is(:hover, :focus-visible) img {
+.cover:is(:hover, :focus-visible) img:not(.screenshot) {
   transform: scale(1.045);
 }
-.cover:is(:hover, :focus-visible) span {
+.cover:is(:hover, :focus-visible) .expand-icon {
   background: var(--accent);
   color: #111;
 }
@@ -48,6 +72,9 @@ small {
   margin-top: 1.6rem;
   font: 0.92rem var(--mono);
   color: var(--accent);
+}
+.cover-caption {
+  color: #c9c9c9;
 }
 h3 {
   font-size: clamp(1.6rem, 2.4vw, 3rem);
@@ -62,10 +89,38 @@ p {
   margin: 0;
   max-width: 50ch;
 }
+.technology-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.technology-badges li {
+  padding: 0.28rem 0.7rem;
+  border: 1px solid #514438;
+  border-radius: 999px;
+  background: #1a1612;
+  color: #ead9c5;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  margin-top: 0.65rem;
+  color: var(--accent);
+  font: 0.98rem var(--mono);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 dialog {
   width: min(94vw, 70rem);
   background: #101010;
-  padding: 0 clamp(1rem, 2vw, 2rem);
+  padding: 0 clamp(1rem, 2vw, 2rem) 1.5rem;
   border: 1px solid #444;
   color: white;
   max-height: 94dvh;
@@ -81,10 +136,13 @@ dialog::backdrop {
 }
 .bar {
   display: flex;
-  justify-content: space-between;
+  justify-content: end;
   align-items: center;
   font: 1rem var(--mono);
   margin: 0.5rem 0;
+}
+.gallery-controls {
+  justify-content: space-between;
 }
 .bar button {
   padding: 0.85rem 0.25rem;
@@ -92,9 +150,7 @@ dialog::backdrop {
 @media (max-width: 760px) {
   :host {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
     gap: 3rem;
-  }
-  article + article {
-    margin: 0;
   }
 }

@@ -12,11 +12,3 @@ export const profile = {
   course: 'Bacharelado em Ciência da Computação',
   institution: 'Instituto Federal de Educação, Ciência e Tecnologia do Ceará (IFCE)',
 };
-export const experiencePlaces = [
-  'Núcleo de Desenvolvimento de Softwares (NDS)',
-  'Galdinos',
-  'LabVicia',
-  'Desenvolvedor Full Stack Freelancer',
-] as const;
-
-export const contacts = [{ label: 'GitHub', href: 'https://github.com/GuilherOFernandes' }];
