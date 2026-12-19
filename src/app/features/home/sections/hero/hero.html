@@ -1,0 +1,33 @@
+<div class="intro">
+  <h1>
+    {{ profile.greeting }} <strong>{{ profile.firstName }}<span>.</span></strong>
+  </h1>
+  <p class="title">{{ profile.title }}</p>
+  <p>
+    {{ profile.intro }} <b>{{ profile.mainStack }}</b>.
+  </p>
+  <p>{{ profile.background }}</p>
+  <div class="actions">
+    <a href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
+    <a
+      href="curriculo.pdf"
+      download="Curriculo_Guilherme_Oliveira_Fernandes_2026_atualizado.pdf"
+      aria-label="Baixar currículo em PDF"
+    >
+      Currículo
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6" />
+      </svg>
+    </a>
+  </div>
+</div>
+<app-desk />

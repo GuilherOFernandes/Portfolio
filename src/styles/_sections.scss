@@ -1,0 +1,56 @@
+main section h2 {
+  font-size: clamp(2rem, 4.2vw, 5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  margin: 0 0 clamp(1.8rem, 3vw, 4rem);
+}
+main section h2 small {
+  font: 0.46em var(--mono);
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  vertical-align: middle;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.78;
+    transform: translateY(2.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    main section h2 {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    .reveal:focus-within {
+      animation: none;
+    }
+  }
+  dialog[open] {
+    animation: arrive 0.25s ease-out;
+  }
+  app-social-links a span {
+    display: inline-block;
+    transition: transform 0.25s;
+  }
+  app-social-links a:hover span {
+    transform: translate(3px, -3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

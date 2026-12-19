@@ -1,0 +1,191 @@
+:host {
+  --node-size: 3.25rem;
+  --axis-width: clamp(5.5rem, 8vw, 9rem);
+  --wire: #9a7047;
+  position: relative;
+  display: block;
+  max-width: 74rem;
+  margin-inline: auto;
+}
+.steps {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+.step {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--axis-width) minmax(0, 1fr);
+  align-items: center;
+}
+.step::before,
+.step::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  background: var(--wire);
+}
+.step::before {
+  inset: -0.85rem auto 0 50%;
+  width: 1px;
+}
+.step:first-child::before {
+  top: 50%;
+}
+.step:last-child::before {
+  bottom: 50%;
+}
+.step::after {
+  top: 50%;
+  left: calc(50% - var(--axis-width) / 2);
+  width: calc(var(--axis-width) / 2);
+  height: 1px;
+}
+.step:nth-child(even)::after {
+  left: 50%;
+}
+.node {
+  display: grid;
+  place-items: center;
+  grid-area: 1 / 2;
+  justify-self: center;
+  width: var(--node-size);
+  aspect-ratio: 1;
+  border: 1px solid var(--wire);
+  border-radius: 50%;
+  background: #10100f;
+  color: var(--accent);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.step-content {
+  grid-area: 1 / 1;
+  padding: clamp(1rem, 2.2vw, 2rem);
+  background: #101010;
+  border: 1px solid #34302b;
+  border-inline-end-color: var(--wire);
+  border-radius: 0.45rem;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+.step:nth-child(even) .step-content {
+  grid-column: 3;
+  border-inline-end-color: #34302b;
+  border-inline-start-color: var(--wire);
+}
+.step:is(:focus-within, :has(.step-content:hover, .node:hover, :target)) .step-content {
+  border-color: var(--wire);
+  background: #17130f;
+}
+.step:is(:focus-within, :has(.step-content:hover, .node:hover, :target)) .node {
+  border-color: var(--accent);
+  background: #271c13;
+  box-shadow: 0 0 1.1rem #ffc37a26;
+}
+h3 {
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.3rem, 2.1vw, 2.15rem);
+  line-height: 1.1;
+}
+p {
+  margin: 0;
+  color: #cfcac4;
+  font:
+    clamp(1rem, 1.35vw, 1.2rem)/1.55 Arial,
+    sans-serif;
+}
+.feedback {
+  display: flex;
+  justify-content: end;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+  color: #cfcac4;
+  font: 0.95rem/1.4 var(--mono);
+}
+.feedback a {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 701px) {
+  :host::before {
+    content: '';
+    position: absolute;
+    left: calc(50% - 0.4rem);
+    top: calc(clamp(1.75rem, 3.8vw, 3rem) - 3px);
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    border: solid var(--wire);
+    border-width: 0 0 1px 1px;
+  }
+  :host::after {
+    content: '';
+    position: absolute;
+    inset: clamp(1.75rem, 3.8vw, 3rem) 0 1.4rem 50%;
+    border: 1px dashed #735438;
+    border-left: 0;
+    border-radius: 0 0.8rem 0.8rem 0;
+    pointer-events: none;
+  }
+  .steps {
+    z-index: 1;
+    margin-inline-end: 1.4rem;
+  }
+  .feedback {
+    position: relative;
+    z-index: 1;
+    justify-self: end;
+    width: fit-content;
+    margin-inline-end: 1.4rem;
+    padding-inline: 0.65rem;
+    background: #060606;
+  }
+}
+@media (max-width: 700px) {
+  :host {
+    --node-size: 2.5rem;
+  }
+  .step {
+    grid-template-columns: var(--node-size) 0.8rem minmax(0, 1fr);
+  }
+  .step::before {
+    left: calc(var(--node-size) / 2);
+  }
+  .step::after,
+  .step:nth-child(even)::after {
+    left: calc(var(--node-size) / 2);
+    width: calc(var(--node-size) / 2 + 0.8rem);
+  }
+  .node {
+    grid-column: 1;
+  }
+  .step .step-content,
+  .step:nth-child(even) .step-content {
+    grid-column: 3;
+    border-inline-end-color: #34302b;
+    border-inline-start-color: var(--wire);
+  }
+  .feedback {
+    justify-content: start;
+    padding-inline-start: calc(var(--node-size) + 0.8rem);
+  }
+}

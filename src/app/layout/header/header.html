@@ -1,0 +1,31 @@
+<header
+  #bar
+  (focusout)="closeOutside($event, bar)"
+  (keydown.escape)="opened.set(false); menu.focus()"
+>
+  <a href="#inicio" aria-label="Guilherme Oliveira Fernandes — início" (click)="opened.set(false)"
+    ><img ngSrc="brand/g.svg" width="40" height="36" alt="" priority
+  /></a>
+  <button
+    #menu
+    type="button"
+    aria-controls="navigation"
+    [attr.aria-expanded]="opened()"
+    (click)="opened.set(!opened())"
+  >
+    {{ opened() ? 'Fechar ×' : 'Menu ☰' }}
+  </button>
+  <nav aria-label="Principal" id="navigation" [class.open]="opened()">
+    @for (link of links; track link[0]) {
+      <a
+        [href]="'#' + link[0]"
+        [attr.aria-current]="active() === link[0] ? 'location' : null"
+        (click)="opened.set(false); active.set(link[0])"
+        >{{ link[1] }}
+        @if (link[0] === 'contato') {
+          <span aria-hidden="true">↗</span>
+        }
+      </a>
+    }
+  </nav>
+</header>

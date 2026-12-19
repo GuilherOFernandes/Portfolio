@@ -1,0 +1,146 @@
+:host {
+  position: relative;
+  display: block;
+  isolation: isolate;
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse 64% 66% at center, #000 68%, transparent 100%);
+}
+/* Coordinates follow the monitors in the 1536 × 1024 artwork. */
+a {
+  position: absolute;
+  top: 16%;
+  width: 23%;
+  height: 22%;
+  display: grid;
+  place-items: center;
+  border-radius: 3%;
+  transition:
+    background 0.22s,
+    box-shadow 0.22s;
+}
+.code {
+  left: 26%;
+  transform: skewY(-5deg);
+}
+.preview {
+  left: 50.8%;
+  transform: skewY(5deg);
+}
+span {
+  background: #101010;
+  color: var(--accent);
+  font: clamp(0.65rem, 1.05vw, 1.15rem) var(--mono);
+  padding: 0.35em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+a:is(:hover, :focus-visible) {
+  background: #090705bd;
+  box-shadow: 0 0 16px #f6b25570;
+}
+a:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+i {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+}
+.lamp {
+  top: 1%;
+  left: 59%;
+  width: 27%;
+  height: 28%;
+  background: radial-gradient(#ffce6c88, transparent 67%);
+  mix-blend-mode: screen;
+  transition: opacity 0.45s;
+}
+.keys {
+  left: 41%;
+  top: 45%;
+  width: 1.6%;
+  height: 1%;
+  background: #fff4bf;
+  box-shadow: 0 0 0.55rem 0.18rem #ffaf4e;
+  transform: skewX(30deg);
+}
+:host(:hover) .lamp,
+:host(:focus-within) .lamp {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .code::after {
+    content: '';
+    position: absolute;
+    bottom: 14%;
+    left: 63%;
+    width: 2%;
+    height: 5%;
+    background: var(--accent);
+    opacity: 0;
+    animation: cursor 0.7s steps(1) 5;
+  }
+  .keys {
+    animation: type 1.4s steps(5) 2;
+  }
+  :host(:hover) .keys {
+    animation: tap 1.2s steps(5) 2;
+  }
+  .preview::after {
+    content: '';
+    position: absolute;
+    inset: 20% 9% 8%;
+    background: #140d06;
+    animation: render 1.6s steps(5) forwards;
+  }
+  a:is(:hover, :focus-visible)::after {
+    display: none;
+  }
+}
+@keyframes cursor {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes type {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.8;
+  }
+  50% {
+    left: 54%;
+  }
+}
+@keyframes tap {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  50% {
+    left: 51%;
+    top: 47%;
+  }
+}
+@keyframes render {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(100% 0 0);
+  }
+}

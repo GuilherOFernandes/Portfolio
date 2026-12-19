@@ -1,0 +1,58 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header);
+  margin-inline: calc(-1 * var(--pad));
+  padding-inline: var(--pad);
+  background: #060606f5;
+  border-bottom: 1px solid #ffffff0c;
+}
+img {
+  display: block;
+  width: clamp(1.9rem, 2.65vw, 3rem);
+  height: auto;
+}
+nav {
+  display: flex;
+  gap: 2.1vw;
+  font-size: clamp(1rem, 1.33vw, 1.5rem);
+}
+nav a {
+  padding-block: 0.6em;
+  border-bottom: 3px solid transparent;
+}
+nav a[aria-current] {
+  border-color: var(--accent);
+}
+button {
+  display: none;
+}
+@media (max-width: 960px) {
+  button {
+    display: block;
+    padding: 0.7rem 0;
+  }
+  nav {
+    display: none;
+  }
+  nav.open {
+    position: absolute;
+    inset: 100% calc(-1 * var(--pad)) auto;
+    background: #090909;
+    padding: 1rem var(--pad) 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    max-height: calc(100dvh - var(--header));
+    overflow: auto;
+  }
+}

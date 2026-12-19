@@ -1,0 +1,44 @@
+<ol class="steps" role="list">
+  @for (step of steps; track step.id) {
+    <li class="step">
+      <span class="node" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          @switch (step.id) {
+            @case ('analise') {
+              <circle cx="10.5" cy="10.5" r="5.5" />
+              <path d="m15 15 4.5 4.5" />
+            }
+            @case ('planejamento') {
+              <path d="M9 6h11M9 12h8M9 18h5M4 6h.01M4 12h.01M4 18h.01" />
+            }
+            @case ('desenvolvimento') {
+              <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18" />
+            }
+            @case ('validacao') {
+              <path d="M20 4v5h-5m5 0a8.5 8.5 0 1 0 .2 5M8.5 12l2.5 2.5 4.5-4.5" />
+            }
+          }
+        </svg>
+      </span>
+      <div class="step-content">
+        @if ($first) {
+          <h3 id="processo-analise" tabindex="-1">{{ step.title }}</h3>
+        } @else {
+          <h3>{{ step.title }}</h3>
+        }
+        <p>{{ step.description }}</p>
+      </div>
+    </li>
+  }
+</ol>
+<div class="feedback">
+  <span>O retorno orienta a próxima análise.</span>
+  <a href="#processo-analise">Voltar à análise <span aria-hidden="true">↗</span></a>
+</div>
