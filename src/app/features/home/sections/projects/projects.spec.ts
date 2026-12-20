@@ -10,10 +10,14 @@ describe('Projects', () => {
 
     expect(cards.map((card) => card.querySelector('h3')?.textContent?.trim())).toEqual([
       'Rita Lopes Transfer & Tour',
-      'Sistema de Gestão de Investimentos',
+      'Sistema de Gestão de Investimentos — Dimensa',
       'CCLI — Portal do Aluno',
       'Intranet 2 — IFCE',
     ]);
+    expect(cards[1].querySelector('p')?.textContent).toContain(
+      'Atuei por meio da Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para a Dimensa.',
+    );
+    expect(cards[1].querySelector('img')?.getAttribute('src')).toBe('art/gestao-investimentos.jpg');
     expect(cards[1].querySelector('small')?.textContent).toContain('Ilustração');
     expect(cards[3].querySelector('.technology-badges')?.textContent?.trim()).toBe('Angular');
     expect(

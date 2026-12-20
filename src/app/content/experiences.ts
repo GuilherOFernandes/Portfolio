@@ -62,9 +62,9 @@ export const experiences: readonly ProfessionalExperience[] = [
       start: { iso: '2026-04', label: 'abril de 2026' },
       end: { iso: '2026-09', label: 'setembro de 2026' },
     },
-    project: { name: 'Sistema de Gestão de Investimentos' },
+    project: { name: 'Sistema de Gestão de Investimentos — Dimensa' },
     paragraphs: [
-      'Atuei pela Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para uma empresa do setor financeiro, com foco na manutenção corretiva de um sistema corporativo legado.',
+      'Atuei pela Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para a Dimensa, com foco na manutenção corretiva de um sistema corporativo legado.',
       'Minhas atividades envolveram a investigação, diagnóstico e correção de bugs, análise e manutenção de código existente no back-end em Java 17 e nas interfaces web com JSF e RichFaces. Também realizei consultas e análises de dados em banco Oracle utilizando SQL, além do versionamento de código com Git e GitLab.',
       'Essa experiência contribuiu para o desenvolvimento da minha capacidade de compreender sistemas existentes, investigar problemas e implementar correções em aplicações corporativas.',
     ],

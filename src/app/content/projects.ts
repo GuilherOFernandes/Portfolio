@@ -32,10 +32,10 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'gestao-investimentos',
-    title: 'Sistema de Gestão de Investimentos',
+    title: 'Sistema de Gestão de Investimentos — Dimensa',
     category: 'Corporativo',
     description:
-      'Sistema corporativo do setor financeiro voltado à gestão de investimentos e carteiras de ativos.',
+      'Sistema corporativo do setor financeiro voltado à gestão de investimentos e carteiras de ativos. Atuei por meio da Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para a Dimensa.',
     technologies: ['Java 17', 'JSF', 'RichFaces', 'Oracle'],
     cover: {
       src: 'art/gestao-investimentos.jpg',

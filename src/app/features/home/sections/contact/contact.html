@@ -39,45 +39,67 @@
     </ul>
   </div>
 
-  <form [formGroup]="form" (ngSubmit)="openDraft()" aria-label="Escrever mensagem">
-    @let emailInvalid = submitted() && form.controls.email.invalid;
-    @let messageInvalid = submitted() && form.controls.message.invalid;
+  <div class="contact-form">
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      aria-label="Escrever mensagem"
+      [attr.aria-busy]="isSending() || null"
+    >
+      @let emailInvalid = submitted() && form.controls.email.invalid;
+      @let messageInvalid = submitted() && form.controls.message.invalid;
 
-    <div class="field">
-      <label for="contact-email">Seu e-mail</label>
-      <input
-        #emailField
-        id="contact-email"
-        type="email"
-        autocomplete="email"
-        formControlName="email"
-        required
-        [attr.aria-invalid]="emailInvalid || null"
-        [attr.aria-describedby]="emailInvalid ? 'contact-email-error' : null"
-      />
-      @if (emailInvalid) {
-        <p class="field-error" id="contact-email-error">Informe um e-mail válido.</p>
+      <div class="field">
+        <label for="contact-email">Seu e-mail</label>
+        <input
+          #contactField
+          id="contact-email"
+          type="email"
+          autocomplete="email"
+          formControlName="email"
+          required
+          [readOnly]="isSending()"
+          [attr.aria-invalid]="emailInvalid || null"
+          [attr.aria-describedby]="emailInvalid ? 'contact-email-error' : null"
+        />
+        @if (emailInvalid) {
+          <p class="field-error" id="contact-email-error">Informe um e-mail válido.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="contact-message">Sua mensagem</label>
+        <textarea
+          #contactField
+          id="contact-message"
+          rows="4"
+          formControlName="message"
+          required
+          [readOnly]="isSending()"
+          [attr.aria-invalid]="messageInvalid || null"
+          [attr.aria-describedby]="messageInvalid ? 'contact-message-error' : null"
+        ></textarea>
+        @if (messageInvalid) {
+          <p class="field-error" id="contact-message-error">Escreva uma mensagem.</p>
+        }
+      </div>
+
+      <input type="checkbox" name="botcheck" formControlName="botcheck" autocomplete="off" hidden />
+
+      <button class="send-button" type="submit" [disabled]="isSending()">Enviar mensagem</button>
+    </form>
+
+    <p class="feedback" role="status" [class.success]="status() === 'success'">
+      @if (isSending()) {
+        Enviando mensagem…
+      } @else if (status() === 'success') {
+        Mensagem enviada com sucesso.
       }
-    </div>
-
-    <div class="field">
-      <label for="contact-message">Sua mensagem</label>
-      <textarea
-        #messageField
-        id="contact-message"
-        rows="4"
-        formControlName="message"
-        required
-        [attr.aria-invalid]="messageInvalid || null"
-        [attr.aria-describedby]="messageInvalid ? 'contact-message-error' : null"
-      ></textarea>
-      @if (messageInvalid) {
-        <p class="field-error" id="contact-message-error">Escreva uma mensagem.</p>
+    </p>
+    <p class="feedback field-error" role="alert">
+      @if (status() === 'error') {
+        Não foi possível enviar a mensagem. Tente novamente.
       }
-    </div>
-
-    <button class="compose" type="submit">
-      Abrir rascunho de e-mail <span aria-hidden="true">↗</span>
-    </button>
-  </form>
+    </p>
+  </div>
 </div>

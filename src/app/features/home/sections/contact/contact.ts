@@ -1,15 +1,22 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
-  DOCUMENT,
+  computed,
+  DestroyRef,
   ElementRef,
   inject,
+  Injector,
   signal,
-  viewChild,
+  viewChildren,
 } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { contactDetails } from '../../../../content/contact';
+import { Web3Forms } from './web3forms';
+
+type SubmissionStatus = 'idle' | 'sending' | 'success' | 'error';
 
 @Component({
   selector: 'app-contact',
@@ -19,36 +26,59 @@ import { contactDetails } from '../../../../content/contact';
   styleUrl: './contact.scss',
 })
 export class Contact {
-  private readonly document = inject(DOCUMENT);
-  private readonly emailField = viewChild.required<ElementRef<HTMLInputElement>>('emailField');
-  private readonly messageField =
-    viewChild.required<ElementRef<HTMLTextAreaElement>>('messageField');
+  private readonly web3Forms = inject(Web3Forms);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly fields =
+    viewChildren<ElementRef<HTMLInputElement | HTMLTextAreaElement>>('contactField');
 
   protected readonly details = contactDetails;
   protected readonly submitted = signal(false);
+  protected readonly status = signal<SubmissionStatus>('idle');
+  protected readonly isSending = computed(() => this.status() === 'sending');
   protected readonly form = inject(NonNullableFormBuilder).group({
     email: ['', [Validators.required, Validators.email]],
     message: ['', [Validators.required, Validators.pattern(/\S/)]],
+    botcheck: false,
   });
 
-  protected openDraft(): void {
+  protected submit(): void {
+    const { email, message, botcheck } = this.form.getRawValue();
+    if (this.isSending() || botcheck) {
+      return;
+    }
+
     this.submitted.set(true);
-    const { email, message } = this.form.controls;
-
-    if (email.invalid) {
-      this.emailField().nativeElement.focus();
-      return;
-    }
-    if (message.invalid) {
-      this.messageField().nativeElement.focus();
+    if (this.form.invalid) {
+      this.status.set('idle');
+      this.focusFirstInvalidField();
       return;
     }
 
-    const body = encodeURIComponent(
-      `${message.value.trim()}\r\n\r\nE-mail para resposta: ${email.value.trim()}`,
+    this.status.set('sending');
+    this.web3Forms
+      .send({
+        email: email.trim(),
+        message: message.trim(),
+        botcheck,
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.form.reset();
+          this.submitted.set(false);
+          this.status.set('success');
+        },
+        error: () => this.status.set('error'),
+      });
+  }
+
+  private focusFirstInvalidField(): void {
+    const index = this.form.controls.email.invalid ? 0 : 1;
+
+    afterNextRender(
+      { write: () => this.fields()[index]?.nativeElement.focus() },
+      { injector: this.injector },
     );
-    const link = this.document.createElement('a');
-    link.href = `mailto:${this.details.email}?subject=${encodeURIComponent('Contato pelo portfólio')}&body=${body}`;
-    link.click();
   }
 }

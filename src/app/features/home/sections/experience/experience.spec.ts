@@ -22,6 +22,13 @@ describe('Experience', () => {
     expect(
       entries.every((entry) => !!entry.querySelector('.contribution')?.textContent?.trim()),
     ).toBe(true);
+    const galdinos = entries[2];
+    expect(galdinos.querySelector('h4')?.textContent).toBe(
+      'Sistema de Gestão de Investimentos — Dimensa',
+    );
+    expect(galdinos.querySelector('.contribution')?.textContent).toContain(
+      'Atuei pela Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para a Dimensa',
+    );
   });
 
   it('diferencia o período do projeto CCLI do vínculo com o laboratório', async () => {
