@@ -2,3 +2,26 @@ section {
   border-top: 1px solid var(--rule);
   padding-block: clamp(3rem, 6vw, 7rem);
 }
+
+.personal-quote {
+  max-inline-size: 56rem;
+  margin: 0 auto clamp(3rem, 6vw, 7rem);
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: clamp(1rem, 3vw, 2rem);
+
+  blockquote,
+  p {
+    margin: 0;
+  }
+
+  p {
+    font: clamp(1.25rem, 2.5vw, 2rem)/1.4 Arial, sans-serif;
+    text-wrap: pretty;
+  }
+
+  figcaption {
+    margin-block-start: 0.85rem;
+    color: var(--accent);
+    font: 0.95rem/1.5 var(--mono);
+  }
+}

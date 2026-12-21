@@ -31,4 +31,16 @@ describe('Home', () => {
     expect(root.querySelector<HTMLAnchorElement>('a.skip')?.hash).toBe('#inicio');
     expect(root.querySelector('a[href="#"], a[href=""]')).toBeNull();
   });
+
+  it('exibe a citação e seu autor entre Tecnologias e Contato', async () => {
+    const fixture = TestBed.createComponent(Home);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const quote = root.querySelector('#tecnologias + figure:has(+ #contato)');
+
+    expect(quote?.querySelector('blockquote')?.textContent ?? '').toMatch(
+      /“O progresso é impossível sem mudança;.*não conseguem mudar nada\.”/s,
+    );
+    expect(quote?.querySelector('figcaption')?.textContent).toContain('George Bernard Shaw');
+  });
 });
