@@ -1,5 +1,6 @@
 export const profile = {
   name: 'Guilherme Oliveira Fernandes',
+  handle: 'GuilherOFernandes',
   title: 'Desenvolvedor Full Stack',
   location: 'Fortaleza, Ceará, Brasil',
   greeting: 'Olá, eu sou',

@@ -8,4 +8,5 @@ import { profile } from '../../content/profile';
 })
 export class Footer {
   protected readonly name = profile.name;
+  protected readonly handle = profile.handle;
 }
