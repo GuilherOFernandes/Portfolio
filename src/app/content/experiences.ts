@@ -42,7 +42,7 @@ export const experiences: readonly ProfessionalExperience[] = [
     engagement: 'Voluntariado',
     period: { start: { iso: '2026-03', label: 'março de 2026' } },
     project: {
-      name: 'CCLI — Portal do Aluno',
+      name: 'CCLI — Portal do Aluno (V1)',
       period: {
         start: { iso: '2026-03', label: 'março de 2026' },
         end: { iso: '2026-09', label: 'setembro de 2026' },

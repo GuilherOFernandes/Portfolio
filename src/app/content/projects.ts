@@ -46,7 +46,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: 'ccli',
-    title: 'CCLI — Portal do Aluno',
+    title: 'CCLI — Portal do Aluno (V1)',
     category: 'Institucional',
     description: 'Portal para alunos acessarem e gerenciarem serviços acadêmicos.',
     technologies: ['Angular', 'Angular Material', 'Java', 'Spring Boot', 'PostgreSQL'],

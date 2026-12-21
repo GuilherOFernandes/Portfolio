@@ -11,7 +11,7 @@ describe('Projects', () => {
     expect(cards.map((card) => card.querySelector('h3')?.textContent?.trim())).toEqual([
       'Rita Lopes Transfer & Tour',
       'Sistema de Gestão de Investimentos — Dimensa',
-      'CCLI — Portal do Aluno',
+      'CCLI — Portal do Aluno (V1)',
       'Intranet 2 — IFCE',
     ]);
     expect(cards[1].querySelector('p')?.textContent).toContain(

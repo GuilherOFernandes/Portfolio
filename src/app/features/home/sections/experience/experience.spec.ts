@@ -40,7 +40,7 @@ describe('Experience', () => {
 
     expect(entry.querySelector('.period')?.textContent).toContain('até o momento');
     expect(entry.querySelector('.engagement')?.textContent).toContain('Voluntariado');
-    expect(entry.querySelector('h4')?.textContent).toBe('CCLI — Portal do Aluno');
+    expect(entry.querySelector('h4')?.textContent).toBe('CCLI — Portal do Aluno (V1)');
     expect(
       [...entry.querySelectorAll<HTMLTimeElement>('.project-period time')].map(
         (month) => month.dateTime,
