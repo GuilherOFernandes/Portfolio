@@ -153,20 +153,18 @@ p {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .step:not(:first-child) .step-content,
-  .feedback {
-    animation: reveal-step 0.32s ease-out both;
-  }
-  .step:not(:first-child)::before {
-    transform-origin: top;
-    animation: extend-line 0.3s ease-out both;
-  }
+.step:not(:first-child) .step-content,
+.feedback {
+  animation: reveal-step 0.42s ease-out both;
+}
+.step:not(:first-child)::before {
+  transform-origin: top;
+  animation: extend-line 0.3s ease-out both;
 }
 @keyframes reveal-step {
   from {
-    opacity: 0.8;
-    transform: translateY(0.55rem);
+    opacity: 0;
+    transform: translateY(0.85rem);
   }
 }
 @keyframes extend-line {

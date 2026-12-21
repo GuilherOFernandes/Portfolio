@@ -28,17 +28,13 @@
         </svg>
       </span>
       <div class="step-content">
-        @if ($index === lastIndex) {
-          <h3 #focusTarget tabindex="-1">{{ step.title }}</h3>
-        } @else {
-          <h3>{{ step.title }}</h3>
-        }
+        <h3 #heading tabindex="-1">{{ step.title }}</h3>
         <p [id]="'processo-' + step.id">{{ step.description }}</p>
         @if ($index < activeIndex()) {
           <span class="done">Concluída <span aria-hidden="true">✓</span></span>
         } @else if (!atLastStep()) {
           <button
-            #focusTarget
+            #advanceButton
             type="button"
             class="advance"
             [attr.aria-label]="'Avançar a partir de ' + step.title"
