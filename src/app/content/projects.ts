@@ -7,7 +7,7 @@ export interface Project {
   cover?: {
     src: string;
     alt: string;
-    kind: 'illustration' | 'logo' | 'screenshot';
+    kind: 'banner' | 'logo' | 'screenshot';
     lightBackground?: boolean;
     caption?: string;
   };
@@ -38,10 +38,9 @@ export const projects: readonly Project[] = [
       'Sistema corporativo do setor financeiro voltado à gestão de investimentos e carteiras de ativos. Atuei por meio da Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para a Dimensa.',
     technologies: ['Java 17', 'JSF', 'RichFaces', 'Oracle'],
     cover: {
-      src: 'art/gestao-investimentos.jpg',
-      alt: 'Ilustração de um distrito financeiro com trilhas de dados e registros contábeis',
-      kind: 'illustration',
-      caption: 'Ilustração',
+      src: 'art/dimensa.webp',
+      alt: 'Logotipo da Dimensa',
+      kind: 'banner',
     },
   },
   {

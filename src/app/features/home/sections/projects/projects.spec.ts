@@ -17,8 +17,10 @@ describe('Projects', () => {
     expect(cards[1].querySelector('p')?.textContent).toContain(
       'Atuei por meio da Galdinos Consultoria em Tecnologia, prestando serviços terceirizados para a Dimensa.',
     );
-    expect(cards[1].querySelector('img')?.getAttribute('src')).toBe('art/gestao-investimentos.jpg');
-    expect(cards[1].querySelector('small')?.textContent).toContain('Ilustração');
+    const dimensaCover = cards[1].querySelector('img');
+    expect(dimensaCover?.getAttribute('src')).toBe('art/dimensa.webp');
+    expect(dimensaCover?.matches('.logo, .screenshot')).toBe(false);
+    expect(cards[1].querySelector('small')?.textContent?.trim()).toBe('Corporativo');
     expect(cards[3].querySelector('.technology-badges')?.textContent?.trim()).toBe('Angular');
     expect(
       [...root.querySelectorAll<HTMLAnchorElement>('article a')].map((link) => link.href),
